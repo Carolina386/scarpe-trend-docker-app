@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  # Serviço 1: Banco de Dados PostgreSQL
+  postgres:
+    image: postgres:16
+    container_name: meu_postgres_db
+    restart: always
+    environment:
+      # Variáveis essenciais para configurar o Postgres
+      POSTGRES_USER: user_app
+      POSTGRES_PASSWORD: senha_segura
+      POSTGRES_DB: meu_portfolio_db
+    volumes:
+      # Garante que os dados do banco de dados não serão perdidos
+      - db-data:/var/lib/postgresql/data
+    ports:
+      # Porta exposta para acesso externo (opcional)
+      - "5432:5432"
+
+  # Serviço 2: Servidor Web Nginx (simulando sua aplicação)
+  web_server:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: meu_servidor_web_custom
+    ports:
+      - "8080:80"
+    depends_on:
+      - postgres
+
+volumes:
+  db-data:
